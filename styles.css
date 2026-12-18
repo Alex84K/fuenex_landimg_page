@@ -54,7 +54,7 @@ html {
     letter-spacing: 1px;
     line-height: 1;
     display: inline-flex;
-    gap: 2px;
+    gap: 0.35em; /* пробел между FUENEX и Tiles: во flex обычный пробел схлопывается */
 }
 
 .navbar-brand .brand-fliesen {
@@ -63,6 +63,8 @@ html {
 
 .navbar-brand .brand-flow {
     color: #2782CF;
+    /* «Tiles» пишется с прописной, а не капсом: .brand-logo делает uppercase для FUENEX */
+    text-transform: none;
 }
 
 .navbar-brand .brand-sub {
@@ -81,7 +83,7 @@ html {
     line-height: 1;
     text-transform: uppercase;
     display: inline-flex;
-    gap: 2px;
+    gap: 0.35em; /* пробел между FUENEX и Tiles: во flex обычный пробел схлопывается */
 }
 
 .brand-fliesen {
@@ -90,6 +92,8 @@ html {
 
 .brand-flow {
     color: #2782CF;
+    /* «Tiles» пишется с прописной, а не капсом: .brand-logo делает uppercase для FUENEX */
+    text-transform: none;
 }
 
 .brand-sub {
@@ -105,7 +109,7 @@ html {
     .navbar-brand .brand-logo {
         font-size: 0.85rem;
         letter-spacing: 0;
-        gap: 1px;
+        gap: 0.35em; /* пробел между FUENEX и Tiles, см. .brand-logo */
     }
 }
 
