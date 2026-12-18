@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: ["main"]
 
+# Деплой идёт на ПРОД-VPS: только по одному и только из main. Сборки PR — в своей группе
+# на PR, чтобы ожидающая сборка не вытеснила ожидающий деплой.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'deploy-prod-landing' || format('pr-build-{0}', github.ref) }}
+  cancel-in-progress: false
+
 env:
   DOCKER_IMAGE: "fuenex_landing"
   DEPLOY_DIR: "/root/fuenex_landing"
@@ -35,7 +41,10 @@ jobs:
           docker save ${{ env.DOCKER_IMAGE }}:latest | gzip > ${{ env.DOCKER_IMAGE }}.tar.gz
 
       # Шаг 5: Копирование файлов на удаленный сервер
+      # Шаги копирования и деплоя — только для push в main: PR лишь собирает образ,
+      # иначе невлитый код PR выкатывался на fliesenflow.de (найдено 2026-12-18).
       - name: Copy files to remote server
+        if: github.event_name == 'push'
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_IP }}
@@ -47,6 +56,7 @@ jobs:
 
       # Шаг 6: Развертывание и проверка на сервере
       - name: Deploy and Verify on Server
+        if: github.event_name == 'push'
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_IP }}
